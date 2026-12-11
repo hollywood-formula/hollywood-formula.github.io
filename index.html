@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ka" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ჰოლივუდის ფორმულა · კინოინდუსტრია მონაცემებში</title>
+  <meta name="description" content="50 წლის სალაროს მონაცემები: ნაკლები მაყურებელი, ძვირი ბილეთი, უსასრულო გაგრძელებები.">
+  <meta name="theme-color" content="#050505">
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    // the 3-2-1 countdown: once per visit, never for people who turned animations off
+    try { if (!sessionStorage.getItem('leaderSeen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('show-leader'); } catch (e) {}
+  </script>
+
+  <!-- შრიფტები: ქართული სერიფი სათაურებისთვის, ქართული სანს-სერიფი ტექსტისთვის, Bodoni ციფრებისთვის, Mono ტექნიკური წარწერებისთვის -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wdth,wght@62.5..100,100..900&family=Noto+Sans+Georgian:wdth,wght@62.5..100,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5: ბადე (grid) და საბაზისო სტილები -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ====== ფირის მარცვალი, ვინიეტი და კურსორი (დეკორაცია) ====== -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-label">▶</span></div>
+
+  <!-- ====== შესავალი: კინოფირის უკუთვლა 3-2-1 ====== -->
+  <div class="leader" aria-hidden="true">
+    <div class="leader-frame">
+      <svg class="leader-svg" viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="170" />
+        <circle cx="200" cy="200" r="140" />
+        <line x1="200" y1="0" x2="200" y2="400" />
+        <line x1="0" y1="200" x2="400" y2="200" />
+      </svg>
+      <div class="leader-sweep"></div>
+      <div class="leader-num">3</div>
+    </div>
+    <p class="leader-note mono">ჩვენება იწყება</p>
+    <button class="leader-skip mono" type="button">გამოტოვება →</button>
+  </div>
+
+  <!-- ====== ნავიგაცია ====== -->
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#top" aria-label="თავში დაბრუნება">
+      <svg class="reel" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" />
+        <circle cx="20" cy="20" r="3" />
+        <circle cx="20" cy="9" r="4.2" /><circle cx="29.5" cy="14.5" r="4.2" /><circle cx="29.5" cy="25.5" r="4.2" />
+        <circle cx="20" cy="31" r="4.2" /><circle cx="10.5" cy="25.5" r="4.2" /><circle cx="10.5" cy="14.5" r="4.2" />
+      </svg>
+      <span>ჰოლივუდის <em>ფორმულა</em></span>
+    </a>
+    <div class="nav-tc mono" aria-hidden="true">
+      <span class="rec-dot"></span>
+      <span class="nav-scene">სცენა 00</span>
+      <span class="nav-sep">/</span>
+      <span class="nav-time">00:00:00:00</span>
+    </div>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="mono">სცენები</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- ====== სრულეკრანიანი მენიუ ====== -->
+  <nav class="menu" id="menu" aria-label="სცენები" hidden>
+    <div class="menu-inner">
+      <ol class="menu-list">
+        <li><a href="#prologue" data-img="crowd"><span class="mono">00</span><span class="menu-t">პროლოგი</span></a></li>
+        <li><a href="#scene-1" data-img="seats"><span class="mono">01</span><span class="menu-t">ნახევრად ცარიელი <em>დარბაზი</em></span></a></li>
+        <li><a href="#scene-2" data-img="hollywood"><span class="mono">02</span><span class="menu-t">გაგრძელება <em>იქნება</em></span></a></li>
+        <li><a href="#scene-3" data-img="wilder"><span class="mono">03</span><span class="menu-t">სიცილი ეკრანიდან <em>გაქრა</em></span></a></li>
+        <li><a href="#scene-4" data-img="grauman"><span class="mono">04</span><span class="menu-t">ბლოკბასტერების <em>სეზონი</em></span></a></li>
+        <li><a href="#scene-5" data-img="rustaveli"><span class="mono">05</span><span class="menu-t">მსოფლიო <em>ეკრანი</em></span></a></li>
+        <li><a href="#epilogue" data-img="embassy"><span class="mono">06</span><span class="menu-t">ფინალური <em>კადრი</em></span></a></li>
+        <li><a href="#sources" data-img="camera"><span class="mono">07</span><span class="menu-t">წყაროები</span></a></li>
+      </ol>
+      <div class="menu-preview ph" aria-hidden="true"><img alt="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Warnors_Theatre_-_A_good_crowd_to_see_a_classic_movie_with_pipe_organ_concert_starts_filling_seats_-_2014-10-16.jpg/1280px-Warnors_Theatre_-_A_good_crowd_to_see_a_classic_movie_with_pipe_organ_concert_starts_filling_seats_-_2014-10-16.jpg"></div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- =====================================================
+         HERO · სატიტრო კადრი
+         ===================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media ph">
+        <!-- ფოტო: Warnors Theatre, Fresno (David Prasad, CC BY-SA 2.0) -->
+        <img class="hero-img" alt="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Warnors_Theatre_-_A_good_crowd_to_see_a_classic_movie_with_pipe_organ_concert_starts_filling_seats_-_2014-10-16.jpg/1920px-Warnors_Theatre_-_A_good_crowd_to_see_a_classic_movie_with_pipe_organ_concert_starts_filling_seats_-_2014-10-16.jpg">
+      </div>
+      <div class="hero-beam" aria-hidden="true"></div>
+      <canvas class="hero-dust" aria-hidden="true"></canvas>
+
+      <div class="bar bar-top mono" aria-hidden="true">
+        <span>მონაცემთა ისტორია</span>
+        <span>2.39 : 1</span>
+        <span>1977 — 2026</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-kicker mono-ka" data-hero>კინოინდუსტრია ციფრებში</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-line"><span class="hero-word">ჰოლივუდის</span></span>
+          <span class="hero-line"><em class="hero-word gold">ფორმულა</em></span>
+        </h1>
+        <p class="hero-lede" data-hero>ნაკლები მაყურებელი. ორჯერ ძვირი ბილეთი. გაგრძელება გაგრძელებაზე. 50 წლის სალაროს მონაცემები გვიჩვენებს, როგორ შეიცვალა დიდი ეკრანი.</p>
+        <a class="btn-play" href="#prologue" data-hero>
+          <span class="btn-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span>ჩვენების დაწყება</span>
+        </a>
+      </div>
+
+      <dl class="slate mono" data-hero>
+        <div><dt>ფილმი</dt><dd>ჰოლივუდის ფორმულა</dd></div>
+        <div><dt>სცენა</dt><dd>00</dd></div>
+        <div><dt>დუბლი</dt><dd>01</dd></div>
+        <div><dt>თარიღი</dt><dd>11.12.2026</dd></div>
+      </dl>
+
+      <div class="bar bar-bottom mono" aria-hidden="true">
+        <span class="scroll-hint">გადაახვიე <i></i></span>
+        <span>Box Office Mojo · The Numbers</span>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PROLOGUE
+         ===================================================== -->
+    <section class="prologue" id="prologue" data-scene="00" aria-label="პროლოგი">
+      <div class="container-xl">
+        <p class="label mono-ka">პროლოგი</p>
+        <p class="prologue-text" data-words>2002 წელს აშშ-სა და კანადაში <strong>1,58 მილიარდი</strong> კინობილეთი გაიყიდა. 2025 წელს — <strong>730 მილიონი</strong>, ორჯერ ნაკლები. სალარომ კი თითქმის იმდენივე შემოიტანა, რამდენიც მაშინ. ეს ისტორია იმაზეა, როგორ ისწავლა ჰოლივუდმა <em>ნაკლები მაყურებლით</em> ცხოვრება.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 01 · ნახევრად ცარიელი დარბაზი
+         ===================================================== -->
+    <section class="scene" id="scene-1" data-scene="01" aria-labelledby="s1-title">
+      <div class="container-xl">
+        <header class="scene-head">
+          <p class="scene-no mono"><span class="rec-dot"></span>სცენა 01 <span class="tc">00:04:12:08</span></p>
+          <h2 class="scene-title" id="s1-title" data-split>ნახევრად ცარიელი <em>დარბაზი</em></h2>
+          <div class="row">
+            <p class="scene-lede col-lg-7" data-reveal>ბილეთების გაყიდვამ პიკს 2002 წელს მიაღწია. მას შემდეგ მაყურებელი ნელ-ნელა მცირდება, პანდემიამ კი დარბაზები სულ დაცალა. შემოსავალს ფასი ინარჩუნებს: საშუალო ბილეთი 1995 წელს <strong>$4,35</strong> ღირდა, 2025 წელს — <strong>$11,96</strong>.</p>
+          </div>
+        </header>
+      </div>
+
+      <!-- ბილეთი + სავარძლები: გადახვევისას წლები იცვლება (საიტის საკუთარი გრაფიკი) -->
+      <div class="ticket-stage">
+        <div class="container-xl">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+              <div class="ticket" aria-live="polite">
+                <div class="ticket-main">
+                  <p class="ticket-top mono"><span>ერთი ბილეთი</span><span class="ticket-serial">№ 1995</span></p>
+                  <p class="ticket-year num" data-t="year">1995</p>
+                  <dl class="ticket-fields">
+                    <div><dt class="mono-ka">საშუალო ფასი</dt><dd class="num" data-t="price">$4,35</dd></div>
+                    <div><dt class="mono-ka">შემოსავალი</dt><dd class="num" data-t="gross">$5,38 მლრდ</dd></div>
+                  </dl>
+                </div>
+                <div class="ticket-stub">
+                  <p class="mono-ka">გაყიდული ბილეთი</p>
+                  <p class="num ticket-sold" data-t="tickets">1,24 მლრდ</p>
+                </div>
+              </div>
+              <label class="year-slider mono">
+                <span>აირჩიე წელი</span>
+                <input type="range" min="1995" max="2026" step="1" value="1995" aria-label="წელი">
+              </label>
+            </div>
+            <div class="col-lg-7">
+              <div class="seats-wrap">
+                <p class="label mono-ka">დარბაზი · 1 სავარძელი = 100 მილიონი ბილეთი</p>
+                <div class="seats" aria-hidden="true"></div>
+                <div class="screen-glow" aria-hidden="true"></div>
+                <div class="year-track mono" aria-hidden="true"><span class="year-track-fill"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-xl">
+        <div class="row g-4 stats" data-stagger>
+          <div class="col-6 col-lg-3"><div class="stat"><p class="num gold" data-count="1.58" data-decimals="2" data-suffix=" მლრდ">1,58<span class="unit"> მლრდ</span></p><p>ბილეთი გაიყიდა 2002 წელს. რეკორდი.</p></div></div>
+          <div class="col-6 col-lg-3"><div class="stat"><p class="num" data-count="155" data-suffix=" მლნ">155<span class="unit"> მლნ</span></p><p>2020 წელს, როცა კინოთეატრები დაიკეტა.</p></div></div>
+          <div class="col-6 col-lg-3"><div class="stat"><p class="num" data-count="-54" data-suffix="%">−54%</p><p>ბილეთები 2025 წელს, 2002-თან შედარებით.</p></div></div>
+          <div class="col-6 col-lg-3"><div class="stat"><p class="num gold" data-count="2.06" data-decimals="2" data-prefix="×">×2,06</p><p>გაძვირდა საშუალო ბილეთი 2002-დან 2025-მდე.</p></div></div>
+        </div>
+
+        <!-- ▼▼ FLOURISH გრაფიკი 1 · https://public.flourish.studio/visualisation/31225204/ ▼▼ -->
+        <figure class="screen" data-reveal>
+          <div class="screen-bar mono"><span class="rec-dot"></span><span>ეკრანი 01</span><span class="screen-type">Flourish · Column chart</span></div>
+          <div class="screen-head">
+            <h3>რამდენი კინობილეთი იყიდება?</h3>
+            <p>გაყიდული ბილეთები აშშ-სა და კანადაში, მილიონი, 1995–2026</p>
+          </div>
+          <div class="screen-body">
+            <div class="flourish-embed flourish-chart" data-src="visualisation/31225204"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31225204/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
+          </div>
+          <p class="screen-note">წყარო: Box Office Mojo (შემოსავალი), The Numbers (ბილეთის საშუალო ფასი). ბილეთები = შემოსავალი ÷ საშუალო ფასი. 2026 — 11 დეკემბრამდე.</p>
+        </figure>
+        <!-- ▲▲ FLOURISH გრაფიკი 1-ის დასასრული ▲▲ -->
+      </div>
+
+      <div class="band ph" aria-hidden="false">
+        <!-- ფოტო: Seats (Sam Howzit, CC BY 2.0) -->
+        <img class="band-img" alt="ცარიელი სავარძლები კინოდარბაზში" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Seats_%2848343817446%29.jpg/1920px-Seats_%2848343817446%29.jpg" loading="lazy">
+        <p class="band-quote" data-split>დარბაზი ისევ ისეთია. <em>მაყურებელია</em> ნაკლები.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 02 · გაგრძელება იქნება
+         ===================================================== -->
+    <section class="scene" id="scene-2" data-scene="02" aria-labelledby="s2-title">
+      <div class="band band-tall ph">
+        <!-- ფოტო: Hollywood Sign (Thomas Wolf, CC BY-SA 3.0) -->
+        <img class="band-img" alt="ჰოლივუდის წარწერა ლოს-ანჯელესის მთაზე" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hollywood_Sign_%28Zuschnitt%29.jpg/1920px-Hollywood_Sign_%28Zuschnitt%29.jpg" loading="lazy">
+        <div class="band-head container-xl">
+          <p class="scene-no mono"><span class="rec-dot"></span>სცენა 02 <span class="tc">00:21:47:16</span></p>
+          <h2 class="scene-title huge" id="s2-title" data-split>გაგრძელება <em>იქნება…</em></h2>
+        </div>
+      </div>
+
+      <div class="container-xl">
+        <div class="row">
+          <p class="scene-lede col-lg-7" data-reveal>2000 წელს მსოფლიოს ათი ყველაზე შემოსავლიანი ფილმიდან <strong>რვა ახალი ისტორია</strong> იყო. 2017, 2019 და 2022 წლებში — <strong>არც ერთი</strong>. ჰოლივუდი ახლა უკვე ნაცნობ გმირებზე დებს ფსონს.</p>
+        </div>
+      </div>
+
+      <!-- ფირის ზოლი: წლის #1 ფილმი, 1977–2026 (საიტის საკუთარი გრაფიკი; ანიმაციით — ფირის სპირალი, js/main.js) -->
+      <div class="strip-section">
+        <div class="container-xl strip-head">
+          <div>
+            <p class="label mono-ka">50 წელი · 50 ჰიტი</p>
+            <h3 class="sub-title">წლის ყველაზე შემოსავლიანი ფილმი აშშ-სა და კანადაში</h3>
+            <p class="strip-hint mono-ka"><i aria-hidden="true"></i>დააჭირე ფილმს და ნახე მეტი</p>
+          </div>
+          <div class="strip-score">
+            <p><span class="num gold">4</span><span class="of">/23</span> <span class="mono-ka">გაგრძელება 1977–1999</span></p>
+            <p><span class="num gold">21</span><span class="of">/27</span> <span class="mono-ka">გაგრძელება 2000–2026</span></p>
+          </div>
+        </div>
+        <div class="strip-viewport" tabindex="0" aria-label="წლის #1 ფილმები, 1977–2026">
+          <ol class="strip" aria-hidden="false"></ol>
+        </div>
+        <div class="container-xl spiral-hud" aria-hidden="true">
+          <span class="mono">1977</span>
+          <span class="spiral-rail"><i></i><span class="spiral-now">1977</span></span>
+          <span class="mono">2026</span>
+        </div>
+      </div>
+
+      <div class="container-xl">
+        <!-- მატრიცა: მსოფლიოს ტოპ-10 ყოველ წელს, 2000–2026 (საიტის საკუთარი გრაფიკი) -->
+        <div class="matrix-block">
+          <div class="row g-5 align-items-end">
+            <div class="col-lg-5">
+              <p class="label mono-ka">ათეული, წლიდან წლამდე</p>
+              <h3 class="sub-title">ყოველი კადრი ერთი ფილმია: მსოფლიოს ტოპ-10, 2000–2026</h3>
+              <p class="muted">მიიტანეთ კურსორი კადრზე ფილმის სანახავად. მარჯვნივ: ახალი ისტორიების რაოდენობა.</p>
+              <ul class="legend mono-ka">
+                <li><i class="k-s"></i>გაგრძელება ან სერია</li>
+                <li><i class="k-r"></i>რიმეიკი ან რებუტი</li>
+                <li><i class="k-n"></i>ახალი ისტორია</li>
+              </ul>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-4">
+                <div class="col-6"><div class="stat"><p class="num" data-count="49">49</p><p>ახალი ისტორია ტოპ-10-ში 2000–2009 წლებში (100-დან)</p></div></div>
+                <div class="col-6"><div class="stat"><p class="num gold" data-count="17">17</p><p>ახალი ისტორია 2016–2025 წლებში (100-დან)</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="matrix" role="img" aria-label="მსოფლიოს ტოპ-10 ფილმები 2000–2026 წლებში, ტიპის მიხედვით"></div>
+          <p class="muted small mt-3">* 2026 — 11 დეკემბრამდე. ყველა ფილმი თავისი ტიპით: <a href="data/source/top10_worldwide_classified_2000-2026.csv" download>ცხრილი (CSV)</a>.</p>
+          <div class="tip mono" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- ▼▼ FLOURISH გრაფიკი 2 · https://public.flourish.studio/visualisation/31225279/ ▼▼ -->
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-4">
+            <p class="label mono-ka">ფრენჩაიზების იმპერია</p>
+            <p class="big-quote" data-reveal>Marvel-ის კინოსამყაროს <span class="num gold">46</span> ფილმმა მხოლოდ აშშ-სა და კანადაში <span class="num gold">$14,1 მლრდ</span> გამოიმუშავა. ეს 2,7-ჯერ მეტია, ვიდრე „ვარსკვლავური ომების“ შემოსავალი.</p>
+          </div>
+          <div class="col-lg-8">
+            <figure class="screen" data-reveal>
+              <div class="screen-bar mono"><span class="rec-dot"></span><span>ეკრანი 02</span><span class="screen-type">Flourish · Bar chart</span></div>
+              <div class="screen-head">
+                <h3>ყველაზე დიდი ფრენჩაიზები</h3>
+                <p>შემოსავალი აშშ-სა და კანადაში, მლრდ $, სერიის ყველა ფილმი ერთად</p>
+              </div>
+              <div class="screen-body">
+                <div class="flourish-embed flourish-chart" data-src="visualisation/31225279"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31225279/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
+              </div>
+              <p class="screen-note">წყარო: Box Office Mojo, ფრენჩაიზების სია. ერთი ფილმი რამდენიმე სერიაში შეიძლება ითვლებოდეს (მაგ. Spider-Man და MCU).</p>
+            </figure>
+          </div>
+        </div>
+        <!-- ▲▲ FLOURISH გრაფიკი 2-ის დასასრული ▲▲ -->
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 03 · სიცილი ეკრანიდან გაქრა
+         ===================================================== -->
+    <section class="scene" id="scene-3" data-scene="03" aria-labelledby="s3-title">
+      <div class="band band-tall ph">
+        <!-- ფოტო: Billy Wilder films at New Beverly Cinema (Sean Dudley, public domain) -->
+        <img class="band-img" alt="კინოთეატრის აბრა ბილი უაილდერის კომედიებით: Some Like It Hot და Avanti!" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Billy_Wilder_films_at_New_Beverly_Cinema.jpg/1920px-Billy_Wilder_films_at_New_Beverly_Cinema.jpg" loading="lazy">
+        <div class="band-head container-xl">
+          <p class="scene-no mono"><span class="rec-dot"></span>სცენა 03 <span class="tc">00:38:05:21</span></p>
+          <h2 class="scene-title huge" id="s3-title" data-split>სიცილი ეკრანიდან <em>გაქრა</em></h2>
+        </div>
+      </div>
+
+      <div class="container-xl">
+        <div class="row">
+          <p class="scene-lede col-lg-7" data-reveal>1995 წელს 100 ყველაზე შემოსავლიანი ფილმის შემოსავლის <strong>28%</strong> კომედიებზე მოდიოდა. 2025 წელს — <strong>7%</strong>. დრამაც 23%-დან 5%-მდე დაეცა. მათი ადგილი მძაფრსიუჟეტიანმა და სათავგადასავლო ფილმებმა დაიკავეს, საშინელებათა ფილმებისა და თრილერების წილი კი თითქმის გაორმაგდა.</p>
+        </div>
+
+        <!-- ჟანრების ბარათები სპარკლაინით (საიტის საკუთარი გრაფიკი) -->
+        <div class="row g-4 genres" data-stagger></div>
+
+        <!-- ▼▼ FLOURISH გრაფიკი 3 · https://public.flourish.studio/visualisation/31225322/ ▼▼ -->
+        <figure class="screen screen-wide" data-reveal>
+          <div class="screen-bar mono"><span class="rec-dot"></span><span>ეკრანი 03</span><span class="screen-type">Flourish · Small multiples</span></div>
+          <div class="screen-head">
+            <h3>რა ჟანრის ფილმებს უყურებს მაყურებელი?</h3>
+            <p>ჟანრების წილი 100 ყველაზე შემოსავლიანი ფილმის შემოსავალში, %, 1995–2026</p>
+          </div>
+          <div class="screen-body">
+            <div class="flourish-embed flourish-chart" data-src="visualisation/31225322"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31225322/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
+          </div>
+          <p class="screen-note">წყარო: The Numbers, ყოველწლიური ტოპ-100, ჟანრი The Numbers-ის კლასიფიკაციით. კომედიაში შედის რომანტიკული და შავი კომედია.</p>
+        </figure>
+        <!-- ▲▲ FLOURISH გრაფიკი 3-ის დასასრული ▲▲ -->
+
+        <div class="row">
+          <p class="big-quote col-lg-9" data-reveal>2026 წელს მსოფლიოს ტოპ-10-ში ორიგინალური საშინელებათა ფილმი <em>Obsession</em> მოხვდა: <span class="num gold">$525 მლნ</span> ისტორიით, რომელიც მანამდე არავის ენახა.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 04 · ბლოკბასტერების სეზონი
+         ===================================================== -->
+    <section class="scene" id="scene-4" data-scene="04" aria-labelledby="s4-title">
+      <div class="container-xl">
+        <header class="scene-head">
+          <p class="scene-no mono"><span class="rec-dot"></span>სცენა 04 <span class="tc">00:56:33:02</span></p>
+          <h2 class="scene-title" id="s4-title" data-split>ბლოკბასტერების <em>სეზონი</em></h2>
+        </header>
+
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <p class="scene-lede" data-reveal>კინო სეზონური ბიზნესია. მაისიდან ივლისამდე წლის შემოსავლის <strong>თითქმის მესამედი</strong> გროვდება, ნოემბერ-დეკემბერში კიდევ <strong>მეხუთედი</strong>. სექტემბერი წლის ყველაზე მშვიდი თვეა.</p>
+            <div class="ph card-photo" data-reveal>
+              <!-- ფოტო: Grauman's Chinese Theatre, 1964 (wilford peloquin, CC BY 2.0) -->
+              <img alt="გრაუმანის ჩინური თეატრი ჰოლივუდში, 1964" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Grauman's_Chinese_Theatre,_Hollywood_1964.jpg/1920px-Grauman's_Chinese_Theatre,_Hollywood_1964.jpg" loading="lazy">
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <!-- საშუალო თვე (საიტის საკუთარი გრაფიკი) -->
+            <div class="months-block">
+              <p class="label mono-ka">საშუალო წელი · თვის წილი წლიურ შემოსავალში</p>
+              <div class="months" aria-label="თვეების წილი წლიურ შემოსავალში"></div>
+              <p class="muted small">2000–2019 და 2022–2025 წლების საშუალო. 2020–2021 (პანდემია) არ ითვლება.</p>
+            </div>
+            <div class="row g-4 mt-1" data-stagger>
+              <div class="col-sm-6"><div class="stat"><p class="num gold" data-count="1.39" data-decimals="2" data-prefix="$" data-suffix=" მლრდ">$1,39<span class="unit"> მლრდ</span></p><p>რეკორდული თვე: 2011 წლის ივლისი, როცა „ჰარი პოტერის“ ბოლო ფილმი გამოვიდა.</p></div></div>
+              <div class="col-sm-6"><div class="stat"><p class="num" data-count="52015" data-prefix="$">$52 015</p><p>2020 წლის აპრილი, მთელი თვე, მთელ აშშ-სა და კანადაში. დარბაზები დაკეტილი იყო.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ▼▼ FLOURISH გრაფიკი 4 · https://public.flourish.studio/visualisation/31225391/ ▼▼ -->
+        <figure class="screen screen-wide" data-reveal>
+          <div class="screen-bar mono"><span class="rec-dot"></span><span>ეკრანი 04</span><span class="screen-type">Flourish · Heatmap</span></div>
+          <div class="screen-head">
+            <h3>კინოს კალენდარი</h3>
+            <p>შემოსავალი თვეების მიხედვით, აშშ და კანადა, მლნ $, 2000–2026</p>
+          </div>
+          <div class="screen-body">
+            <div class="flourish-embed flourish-heatmap" data-src="visualisation/31225391"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31225391/thumbnail" width="100%" alt="heatmap visualization" /></noscript></div>
+          </div>
+          <p class="screen-note">წყარო: Box Office Mojo, თვიური შემოსავალი. 2026 წლის დეკემბერი ჯერ არ დასრულებულა.</p>
+        </figure>
+        <!-- ▲▲ FLOURISH გრაფიკი 4-ის დასასრული ▲▲ -->
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 05 · მსოფლიო ეკრანი
+         ===================================================== -->
+    <section class="scene" id="scene-5" data-scene="05" aria-labelledby="s5-title">
+      <div class="container-xl">
+        <header class="scene-head">
+          <p class="scene-no mono"><span class="rec-dot"></span>სცენა 05 <span class="tc">01:14:50:13</span></p>
+          <h2 class="scene-title" id="s5-title" data-split>მსოფლიო <em>ეკრანი</em></h2>
+          <div class="row">
+            <p class="scene-lede col-lg-7" data-reveal>2000 წელს მსოფლიოს 200 ყველაზე შემოსავლიანი ფილმის შემოსავლის <strong>45%</strong> აშშ-სა და კანადის გარეთ გროვდებოდა. ახლა — <strong>ორი მესამედი</strong>. 2025 წლის ყველაზე შემოსავლიანი ფილმი კი ჰოლივუდური სულაც არ იყო.</p>
+          </div>
+        </header>
+
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-7">
+            <!-- მსოფლიოს წილი (საიტის საკუთარი გრაფიკი) -->
+            <div class="world" aria-label="აშშ-ს და კანადის გარეთ მიღებული შემოსავლის წილი, 2000–2026"></div>
+          </div>
+          <div class="col-lg-5">
+            <div class="nezha" data-reveal>
+              <p class="label mono-ka">2025 · მსოფლიოს #1</p>
+              <p class="nezha-title">„ნეჯა 2“</p>
+              <p class="muted">ჩინური ანიმაცია</p>
+              <p class="num gold nezha-num" data-count="2.27" data-decimals="2" data-prefix="$" data-suffix=" მლრდ">$2,27<span class="unit"> მლრდ</span></p>
+              <div class="split"><span class="split-us" style="--w:1%"></span></div>
+              <p class="small mono-ka split-label"><span>აშშ და კანადა: 1%</span><span>დანარჩენი მსოფლიო: 99%</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-5 align-items-center local">
+          <div class="col-lg-6 order-lg-2">
+            <div class="ph card-photo tall" data-reveal>
+              <!-- ფოტო: კინოთეატრი „რუსთაველი“, თბილისი (Davit butulashvili, CC BY-SA 4.0) -->
+              <img alt="კინოთეატრი „რუსთაველი“ თბილისში" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/%E1%83%99%E1%83%98%E1%83%9C%E1%83%9D%E1%83%97%E1%83%94%E1%83%90%E1%83%A2%E1%83%A0%E1%83%98_%22%E1%83%A0%E1%83%A3%E1%83%A1%E1%83%97%E1%83%90%E1%83%95%E1%83%94%E1%83%9A%E1%83%98%22-Cinema_%22Rustaveli%22_05.jpg/1920px-%E1%83%99%E1%83%98%E1%83%9C%E1%83%9D%E1%83%97%E1%83%94%E1%83%90%E1%83%A2%E1%83%A0%E1%83%98_%22%E1%83%A0%E1%83%A3%E1%83%A1%E1%83%97%E1%83%90%E1%83%95%E1%83%94%E1%83%9A%E1%83%98%22-Cinema_%22Rustaveli%22_05.jpg" loading="lazy">
+            </div>
+          </div>
+          <div class="col-lg-6 order-lg-1">
+            <p class="label mono-ka">და თბილისი?</p>
+            <p class="big-quote" data-reveal>„რუსთაველში“ ნაყიდი ყოველი ბილეთიც ამ <span class="num gold">ორი მესამედის</span> ნაწილია. ჰოლივუდი ფილმებს დღეს უკვე მთელი მსოფლიოსთვის იღებს, არა მხოლოდ ამერიკისთვის.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         EPILOGUE · ფინალური კადრი
+         ===================================================== -->
+    <section class="epilogue" id="epilogue" data-scene="06" aria-labelledby="ep-title">
+      <div class="epilogue-bg ph" aria-hidden="true">
+        <!-- ფოტო: The Embassy Cinema, auditorium, 1934 (John Maltby, CC BY-SA 4.0) -->
+        <img alt="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/The_Embassy_Cinema_-_Auditorium_-_1934.tif/lossy-page1-1920px-The_Embassy_Cinema_-_Auditorium_-_1934.tif.jpg" loading="lazy">
+      </div>
+      <div class="container-xl">
+        <p class="scene-no mono"><span class="rec-dot"></span>ეპილოგი <span class="tc">01:31:09:00</span></p>
+        <h2 class="scene-title" id="ep-title" data-split>ფინალური <em>კადრი</em></h2>
+        <ol class="takeaways" data-stagger>
+          <li><span class="num gold">01</span><p>მაყურებელი ორჯერ ნაკლებია, ბილეთი ორჯერ ძვირი.</p></li>
+          <li><span class="num gold">02</span><p>ტოპ-10-ს გაგრძელებები და სერიები იპყრობს.</p></li>
+          <li><span class="num gold">03</span><p>კომედია და დრამა ქრება, საშინელება და თრილერი იზრდება.</p></li>
+          <li><span class="num gold">04</span><p>შემოსავლის ორი მესამედი აშშ-ს გარეთ გროვდება.</p></li>
+        </ol>
+        <p class="twist" data-reveal>მაგრამ 2026 წლის ტოპ-10-ში <strong>ოთხი ახალი ისტორიაა</strong>: <em>The Odyssey</em>, <em>Michael</em>, <em>Project Hail Mary</em> და <em>Obsession</em>. იქნებ ფორმულა იცვლება?</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SOURCES · წყაროები (საიდან არის ინფორმაცია)
+         ===================================================== -->
+    <section class="sources" id="sources" data-scene="07" aria-labelledby="src-title">
+      <div class="container-xl">
+        <p class="label mono-ka">საიდან არის ინფორმაცია</p>
+        <h2 class="sources-title" id="src-title" data-split>წყაროები</h2>
+        <ul class="sources-list" data-stagger>
+          <li>
+            <a class="src-name" href="https://www.boxofficemojo.com/" target="_blank" rel="noopener">Box Office Mojo</a>
+            <p>აშშ-სა და კანადის წლიური და თვიური შემოსავალი (1977–2026), ყოველი წლის #1 ფილმი და მისი შემოსავალი, პრემიერის თარიღი და კინოთეატრების რაოდენობა, მსოფლიოს წლიური ტოპ-10 და ტოპ-200, ფრენჩაიზები.</p>
+          </li>
+          <li>
+            <a class="src-name" href="https://www.the-numbers.com/market/" target="_blank" rel="noopener">The Numbers</a>
+            <p>კინობილეთის საშუალო ფასი და ყოველი წლის ტოპ-100 ფილმი ჟანრების მიხედვით.</p>
+          </li>
+          <li>
+            <a class="src-name" href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>
+            <p>ფილმების პოსტერები და რეჟისორები, თითოეული ფილმის ინგლისურენოვანი სტატიიდან (და Wikidata-დან). პოსტერები © შესაბამისი კინოსტუდიები. ფილმების მოკლე შინაარსი ამ საიტისთვის დაიწერა.</p>
+          </li>
+          <li>
+            <a class="src-name" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>
+            <ul class="cr-photos">
+              <li>Warnors Theatre, Fresno — David Prasad, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+              <li>Seats — Sam Howzit, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+              <li>Hollywood Sign — Thomas Wolf, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+              <li>Billy Wilder films at New Beverly Cinema — Sean Dudley, public domain</li>
+              <li>Grauman's Chinese Theatre, 1964 — wilford peloquin, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+              <li>კინოთეატრი „რუსთაველი“ — Davit butulashvili, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+              <li>The Embassy Cinema, 1934 — John Maltby, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+              <li>Stanley Kubrick's "A" Camera — Seth Anderson, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+            </ul>
+          </li>
+        </ul>
+        <p class="cr-small">მონაცემები 2026 წლის 11 დეკემბრამდეა. ფოტოები და პოსტერები შავ-თეთრად და ოქროსფრად არის შეღებილი.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       ფილმის ბარათი: იხსნება სპირალში ფილმზე დაჭერისას (ავსებს js/main.js)
+       ===================================================== -->
+  <div class="film-modal" id="film-modal" hidden>
+    <div class="fm-backdrop" data-fm-close></div>
+    <article class="fm-card" role="dialog" aria-modal="true" aria-labelledby="fm-title" tabindex="-1" data-lenis-prevent>
+      <div class="fm-sheet" aria-hidden="true"></div>
+      <button class="fm-close" type="button" data-fm-close aria-label="დახურვა"><span></span><span></span></button>
+      <figure class="fm-media">
+        <img class="fm-blur" alt="" aria-hidden="true" decoding="async">
+        <img class="fm-poster" alt="" decoding="async">
+        <span class="fm-badge mono-ka" aria-hidden="true">წლის #1 ფილმი</span>
+      </figure>
+      <div class="fm-body">
+        <div class="fm-head fm-in">
+          <span class="fm-year num"></span>
+          <div>
+            <h3 class="fm-title" id="fm-title"></h3>
+            <p class="fm-orig"></p>
+          </div>
+        </div>
+        <p class="fm-tags fm-in"><span class="fm-type mono-ka"></span><span class="fm-genre mono-ka"></span></p>
+        <p class="fm-plot fm-in"></p>
+        <div class="fm-money fm-in">
+          <div class="fm-money-top"><span class="mono-ka">შემოსავალი · აშშ და კანადა</span><span class="fm-rank mono"></span></div>
+          <p class="fm-gross num"></p>
+          <div class="fm-bar" aria-hidden="true"><i></i></div>
+        </div>
+        <dl class="fm-facts fm-in">
+          <div><dt class="mono-ka">რეჟისორი</dt><dd class="fm-dir"></dd></div>
+          <div><dt class="mono-ka">პრემიერა</dt><dd class="fm-date"></dd></div>
+          <div><dt class="mono-ka">სტუდია</dt><dd class="fm-studio"></dd></div>
+          <div><dt class="mono-ka">კინოთეატრი</dt><dd class="fm-th"></dd></div>
+        </dl>
+        <div class="fm-nav fm-in">
+          <button type="button" class="fm-step" data-fm-step="-1"><span aria-hidden="true">←</span> <span class="fm-prev-y"></span></button>
+          <span class="fm-count mono"></span>
+          <button type="button" class="fm-step" data-fm-step="1"><span class="fm-next-y"></span> <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ბიბლიოთეკები: GSAP (ანიმაცია), ScrollTrigger (სქროლზე მიბმული ანიმაცია), SplitText (ტექსტის დაშლა), Lenis (რბილი სქროლი) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+  <!-- მონაცემები და საიტის კოდი -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
